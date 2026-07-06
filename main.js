@@ -6,14 +6,14 @@
 var canvas = document.getElementById('c');
 var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-renderer.setPixelRatioSize(window.innerWidth, window.innerHeight);
+renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.shadowMap.type = THREE.ACESFilmicToneMapping;
 
 var scene = new THREE.Scene();
 scene.background = new THREE.Color(0x7ec8e3);
-scene.fog - new THREE.Fog(0x7ec8e3, 50, 100);
+scene.fog = new THREE.Fog(0x7ec8e3, 50, 100);
 
  var camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 200);
  camera.position.set(0, 10, 20);
@@ -78,10 +78,7 @@ sun.shadow.camera.top = 25;
 sun.shadow.camera.bottom = -5;
 scene.add(sun);
 
-scene.add(new THREE.DirectionalLight(0xaabbdd, 0.4).translateTo = function () {
-    this.position.set(-8, 8, -5);
-    return this;
-});
+
 var fill = new THREE.DirectionalLight(0xaabbdd, 0.4);
 fill.position.set(-8, 8, -5);
 scene.add(fill);
@@ -329,34 +326,44 @@ pole.position.set(0, 21, -1);
 bld.add(pole);
 
 
-var flag = new THREE.Mesh(
- new THREE.BoxGeometry(2.5, 1.5, 0.05),
-new THREE.MeshLambertMaterial({ color: 0xff9933 }) 
+// Indian flag - three horizontal stripes (top to bottom: Saffron, White, Green)
+var flagSaffron = new THREE.Mesh(
+  new THREE.BoxGeometry(2.5, 0.5, 0.07),
+  new THREE.MeshLambertMaterial({ color: 0xff9933 })
 );
-flag.position.set(1.3, 23.5, -1);
-bld.add(flag);
-
+flagSaffron.position.set(1.3, 24.25, -1);
+bld.add(flagSaffron);
 
 var flagWhite = new THREE.Mesh(
- new THREE.BoxGeometry(2.5, 0.5, 0.06),
-    new THREE.MeshLambertMaterial({ color: 0xffffff })
-  );
-flagWhite.position.set(1.3, 22.5, -1);
+  new THREE.BoxGeometry(2.5, 0.5, 0.07),
+  new THREE.MeshLambertMaterial({ color: 0xffffff })
+);
+flagWhite.position.set(1.3, 23.75, -1);
 bld.add(flagWhite);
 
 var flagGreen = new THREE.Mesh(
- new THREE.BoxGeometry(2.5, 0.5, 0.07),
-    new THREE.MeshLambertMaterial({ color: 0x138808 })
-  );
-  flagGreen.position.set(1.3, 23.0, -1);
-  bld.add(flagGreen);
-  
-var flagSaffron = new THREE.Mesh(
- new THREE.BoxGeometry(2.5, 0.5, 0.07),
-    new THREE.MeshLambertMaterial({ color: 0xff9933 })
-  );
-  flagSaffron.position.set(1.3, 24.0, -1);
-  bld.add(flagSaffron);
+  new THREE.BoxGeometry(2.5, 0.5, 0.07),
+  new THREE.MeshLambertMaterial({ color: 0x138808 })
+);
+flagGreen.position.set(1.3, 23.25, -1);
+bld.add(flagGreen);
+
+// Ashoka Chakra (blue wheel) in the center of the white stripe
+var chakra = new THREE.Mesh(
+  new THREE.TorusGeometry(0.18, 0.04, 8, 24),
+  new THREE.MeshLambertMaterial({ color: 0x000080 })
+);
+chakra.position.set(1.3, 23.75, -0.92);
+bld.add(chakra);
+
+// Chakra hub
+var chakraHub = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.03, 0.03, 0.1, 8),
+  new THREE.MeshLambertMaterial({ color: 0x000080 })
+);
+chakraHub.rotation.x = Math.PI / 2;
+chakraHub.position.set(1.3, 23.75, -0.92);
+bld.add(chakraHub);
 
 
 for (var  bw = -20; bw <= 20; bw += 2) {
